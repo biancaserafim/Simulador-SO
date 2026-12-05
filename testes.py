@@ -113,6 +113,21 @@ def testar_multiplas_filas():
     print("OK - Múltiplas Filas (Seção 5.1)")
 
 
+def testar_thread_suspensa_sjf():
+    # Seção 3: thread suspensa pelo quantum do processo deve ser retomada
+    p1 = PCB(1, 0, 1, threads=[TCB(1, 1, 0, 2, 4), TCB(2, 1, 1, 1, 1)])
+    p2 = PCB(2, 0, 1, threads=[TCB(1, 2, 0, 1, 2)])
+
+    sim = Simulador()
+    sim.executar([p1, p2], "RR", "SJF", quantum_proc=2)
+
+    # Em t=4, P1 volta e retoma T1 (suspensa), mesmo T2 sendo mais curta
+    assert p1.threads[0].completion == 6
+    assert p1.threads[1].first_execution == 6
+    assert p1.threads[1].completion == 7
+    print("OK - Thread suspensa retomada com SJF interno (Seção 3)")
+
+
 if __name__ == "__main__":
     testar_validacao_fcfs()
     testar_validacao_rr()
@@ -121,4 +136,5 @@ if __name__ == "__main__":
     testar_chegada_no_fim_do_quantum()
     testar_thread_futura_e_ociosidade()
     testar_multiplas_filas()
+    testar_thread_suspensa_sjf()
     print("\nTodos os testes passaram com sucesso!")

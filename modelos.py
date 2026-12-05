@@ -66,6 +66,10 @@ class PCB:
         for t in self.threads:
             if t.tid in tids_vistos:
                 raise ValueError(f"TID duplicado {t.tid} no processo P{self.pid}.")
+            if t.pid != self.pid:
+                raise ValueError(
+                    f"Thread T{t.tid} informa PID {t.pid}, mas pertence ao processo P{self.pid}."
+                )
             if t.arrival < self.arrival:
                 raise ValueError(
                     f"Thread P{self.pid}/T{t.tid} chega em {t.arrival}, antes do processo ({self.arrival})."

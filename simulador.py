@@ -8,6 +8,8 @@ class Simulador:
         self.processos = []
         self.fila_processos = None
         self.filas_threads = {}
+        # Thread suspensa pelo quantum do processo: pid -> (thread, usa_quantum)
+        self.thread_suspensa = {}
         self.linha_do_tempo = []  # (inicio, fim, pid, tid)
         self.eventos = []         # (tempo, descricao)
 
@@ -50,6 +52,7 @@ class Simulador:
         self.linha_do_tempo = []
         self.eventos = []
         self.fila_processos = self._criar_estrutura_fila(politica_proc)
+        self.thread_suspensa = {}
         self.filas_threads = {
             p.pid: self._criar_estrutura_fila(politica_thread) for p in processos
         }
@@ -130,13 +133,17 @@ class Simulador:
 
             fila_t = self.filas_threads[processo.pid]
 
-            while not fila_t.esta_vazia():
+            while not fila_t.esta_vazia() or processo.pid in self.thread_suspensa:
                 if proc_usa_quantum and processo.quantum_left == 0:
                     break
 
-                thread, thread_usa_quantum = self._selecionar_proximo(
-                    fila_t, politica_thread, eh_processo=False
-                )
+                if processo.pid in self.thread_suspensa:
+                    # Retoma a thread suspensa, com seu saldo de quantum
+                    thread, thread_usa_quantum = self.thread_suspensa.pop(processo.pid)
+                else:
+                    thread, thread_usa_quantum = self._selecionar_proximo(
+                        fila_t, politica_thread, eh_processo=False
+                    )
                 if thread_usa_quantum and thread.quantum_left == 0:
                     thread.quantum_left = quantum_thread
 
@@ -175,12 +182,12 @@ class Simulador:
                         # Quantum interno acabou: vai para o fim da fila
                         fila_t.adicionar(thread)
                     else:
-                        # Suspensa pelo quantum do processo: mantém posição e saldo
-                        fila_t.adicionar_inicio(thread)
+                        # Suspensa pelo quantum do processo: guarda à parte
+                        self.thread_suspensa[processo.pid] = (thread, thread_usa_quantum)
 
             # Destino do processo ao sair da CPU
             if processo.state != CONCLUIDO:
-                if not fila_t.esta_vazia():
+                if not fila_t.esta_vazia() or processo.pid in self.thread_suspensa:
                     processo.state = PRONTO
                     self.fila_processos.adicionar(processo)
                 else:
