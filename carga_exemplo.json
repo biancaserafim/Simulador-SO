@@ -1,0 +1,36 @@
+{
+  "processos": [
+    {
+      "pid": 1,
+      "arrival": 0,
+      "priority": 1,
+      "threads": [
+        {
+          "tid": 1,
+          "arrival": 0,
+          "priority": 1,
+          "cpu_demand": 5
+        },
+        {
+          "tid": 2,
+          "arrival": 2,
+          "priority": 2,
+          "cpu_demand": 3
+        }
+      ]
+    },
+    {
+      "pid": 2,
+      "arrival": 1,
+      "priority": 2,
+      "threads": [
+        {
+          "tid": 1,
+          "arrival": 1,
+          "priority": 2,
+          "cpu_demand": 4
+        }
+      ]
+    }
+  ]
+}
