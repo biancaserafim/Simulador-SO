@@ -46,7 +46,11 @@ def carregar_csv(caminho):
             pid = int(linha["pid"])
 
             if pid in grupos:
-                pass
+                if grupos[pid]["priority"] != int(linha["process_priority"]):
+                    raise ValueError("Prioridades diferentes para o mesmo processo")
+
+                if grupos[pid]["arrival"] != int(linha["process_arrival"]):
+                    raise ValueError("Chegadas diferentes para o mesmo processo")
             else:
                 grupos[pid] = {
                     "arrival": int(linha["process_arrival"]),

@@ -209,6 +209,7 @@ class Simulador:
 
         for _, _, pid, tid in self.linha_do_tempo:
             if pid is None:
+                ultimo_par = None
                 continue
             par_atual = (pid, tid)
             if ultimo_par is not None:
