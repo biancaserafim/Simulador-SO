@@ -128,6 +128,65 @@ def testar_thread_suspensa_sjf():
     print("OK - Thread suspensa retomada com SJF interno (Seção 3)")
 
 
+def testar_trocas_com_ociosidade():
+    p1 = PCB(1, 0, 1, threads=[
+        TCB(1, 1, 0, 1, 2)
+    ])
+
+    p2 = PCB(2, 5, 1, threads=[
+        TCB(1, 2, 5, 1, 2)
+    ])
+
+    sim = Simulador()
+    m = sim.executar([p1, p2], "FCFS", "FCFS")
+
+    assert m["duracao"] == 7
+    assert m["tempo_ocioso"] == 3
+    assert m["trocas_processo"] == 0
+    assert m["trocas_thread"] == 0
+
+    print("OK - Trocas com intervalo ocioso")
+
+def testar_fim_simultaneo_dos_quanta():
+    # Seção 5.1: quantum do processo e da thread terminam juntos
+    p1 = PCB(1, 0, 1, threads=[TCB(1, 1, 0, 1, 4), TCB(2, 1, 0, 1, 2)])
+    p2 = PCB(2, 0, 1, threads=[TCB(1, 2, 0, 1, 2)])
+
+    sim = Simulador()
+    sim.executar([p1, p2], "RR", "RR", quantum_proc=2, quantum_thread=2)
+
+    # Em t=2 acabam os dois quanta de P1: P1 volta ao fim da fila externa e T1 ao fim
+    # da fila interna. Por isso P2 executa em [2, 4) e, quando P1 volta, é T2 que executa.
+    assert (2, "Fim simultâneo de quantum P1 e P1/T1") in sim.eventos
+    assert sim.linha_do_tempo[2][2:] == (2, 1)   # [2, 3) P2/T1
+    assert sim.linha_do_tempo[4][2:] == (1, 2)   # [4, 5) P1/T2 (e não P1/T1)
+    assert p2.completion == 4
+    assert p1.threads[1].completion == 6
+    assert p1.threads[0].completion == 8
+    print("OK - Fim simultâneo dos dois quanta (Seção 5.1)")
+
+
+def testar_tempo_espera():
+    p1 = PCB(1, 0, 1, threads=[
+        TCB(1, 1, 0, 1, 3)
+    ])
+
+    p2 = PCB(2, 1, 1, threads=[
+        TCB(1, 2, 1, 1, 2)
+    ])
+
+    sim = Simulador()
+    sim.executar([p1, p2], "FCFS", "FCFS")
+
+    assert p1.wait_time == 0
+    assert p2.wait_time == 2
+
+    assert p1.threads[0].wait_time == 0
+    assert p2.threads[0].wait_time == 2
+
+    print("OK - Tempo de espera de processos e threads")
+
+
 if __name__ == "__main__":
     testar_validacao_fcfs()
     testar_validacao_rr()
@@ -137,4 +196,7 @@ if __name__ == "__main__":
     testar_thread_futura_e_ociosidade()
     testar_multiplas_filas()
     testar_thread_suspensa_sjf()
+    testar_trocas_com_ociosidade()
+    testar_fim_simultaneo_dos_quanta()
+    testar_tempo_espera()
     print("\nTodos os testes passaram com sucesso!")

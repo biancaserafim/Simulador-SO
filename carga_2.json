@@ -1,0 +1,93 @@
+{
+  "processos": [
+    {
+      "pid": 1,
+      "arrival": 0,
+      "priority": 3,
+      "threads": [
+        {
+          "tid": 1,
+          "arrival": 0,
+          "priority": 3,
+          "cpu_demand": 5
+        },
+        {
+          "tid": 2,
+          "arrival": 3,
+          "priority": 2,
+          "cpu_demand": 2
+        }
+      ]
+    },
+    {
+      "pid": 2,
+      "arrival": 1,
+      "priority": 3,
+      "threads": [
+        {
+          "tid": 1,
+          "arrival": 1,
+          "priority": 3,
+          "cpu_demand": 6
+        }
+      ]
+    },
+    {
+      "pid": 3,
+      "arrival": 2,
+      "priority": 2,
+      "threads": [
+        {
+          "tid": 1,
+          "arrival": 2,
+          "priority": 2,
+          "cpu_demand": 2
+        },
+        {
+          "tid": 2,
+          "arrival": 5,
+          "priority": 1,
+          "cpu_demand": 1
+        }
+      ]
+    },
+    {
+      "pid": 4,
+      "arrival": 3,
+      "priority": 1,
+      "threads": [
+        {
+          "tid": 1,
+          "arrival": 3,
+          "priority": 1,
+          "cpu_demand": 4
+        },
+        {
+          "tid": 2,
+          "arrival": 6,
+          "priority": 2,
+          "cpu_demand": 2
+        }
+      ]
+    },
+    {
+      "pid": 5,
+      "arrival": 26,
+      "priority": 2,
+      "threads": [
+        {
+          "tid": 1,
+          "arrival": 26,
+          "priority": 2,
+          "cpu_demand": 3
+        },
+        {
+          "tid": 2,
+          "arrival": 30,
+          "priority": 1,
+          "cpu_demand": 2
+        }
+      ]
+    }
+  ]
+}

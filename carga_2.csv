@@ -1,0 +1,10 @@
+pid,process_arrival,process_priority,tid,thread_arrival,thread_priority,cpu_demand
+1,0,3,1,0,3,5
+1,0,3,2,3,2,2
+2,1,3,1,1,3,6
+3,2,2,1,2,2,2
+3,2,2,2,5,1,1
+4,3,1,1,3,1,4
+4,3,1,2,6,2,2
+5,26,2,1,26,2,3
+5,26,2,2,30,1,2
