@@ -4,7 +4,7 @@ from modelos import PCB, TCB
 
 # PCB Represnta os processo e TCB representa as threads
 
-
+#open abre o aruivo, "r" é para leitura, encoding é para ler caracteres especiais json.load() carrega o arquivo json e transforma em um dicionário python
 def carregar_json(caminho):
     with open(caminho, "r", encoding="utf-8") as arquivo:
         dados = json.load(arquivo)
@@ -17,14 +17,14 @@ def carregar_json(caminho):
         for dados_thread in dados_processo["threads"]:
             thread = TCB(
                 tid=dados_thread["tid"],
-                pid=dados_processo["pid"],
+                pid=dados_processo["pid"], #toda thread pertence a um processo, então o pid da thread é o mesmo do processo
                 arrival=dados_thread["arrival"],
                 priority=dados_thread["priority"],
-                cpu_demand=dados_thread["cpu_demand"],
+                cpu_demand=dados_thread["cpu_demand"],#se o arquivo json estiver correto, mas a demanda de cpu for negativa, o método validar() da classe TCB vai lançar uma exceção
             )
 
             threads.append(thread)
-
+        #Isntância de PCB, que representa um processo, com seus atributos e suas threads
         processo = PCB(
             pid=dados_processo["pid"],
             arrival=dados_processo["arrival"],
@@ -32,7 +32,7 @@ def carregar_json(caminho):
             threads=threads,
         )
 
-        processo.validar()
+        processo.validar()# valida se o processo e suas threads estão corretos, se não estiverem lança uma exceção
         processos.append(processo)
 
     return processos
@@ -91,3 +91,5 @@ def carregar_csv(caminho):
         processos.append(processo)
 
     return processos
+
+#o programa precisa conferir se a demanda total do processo corresponde a soma das demandas das threads para não haver inconsistência, caso haja, o método validar() da classe PCB vai lançar uma exceção

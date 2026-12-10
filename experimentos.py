@@ -10,6 +10,8 @@ from simulador import Simulador
 POLITICAS = ["FCFS", "SJF", "PRIORIDADE", "RR", "MULTIPLAS_FILAS"]
 REPETICOES = 5
 
+#Tempo real de execução: tempo que o pc leva para executar o cod
+#Tempo simulado: tempo que leva para o processo executar, ou seja, o tempo que o processo leva para ser executado no processador, sem contar o tempo de espera na fila de prontos
 
 def carregar(caminho):
     return carregar_csv(caminho) if caminho.lower().endswith(".csv") else carregar_json(caminho)
@@ -59,3 +61,10 @@ if __name__ == "__main__":
 
     salvar_csv(linhas, a.saida)
     print(f"Salvo {a.saida} com {len(linhas)} linhas de resultados")
+
+    print(f"\nCarga: {a.carga} | quantum processos = {a.qp} | quantum threads = {a.qt}\n")
+    print(f"{'Proc':<18}{'Thread':<18}{'RespP':>7}{'EspP':>7}{'RetP':>7}{'TrocP':>6}{'TrocT':>6}")
+    for l in linhas:
+        print(f"{l['politica_processos']:<18}{l['politica_threads']:<18}"
+              f"{l['media_resposta_proc']:>7.2f}{l['media_espera_proc']:>7.2f}"
+              f"{l['media_retorno_proc']:>7.2f}{l['trocas_processo']:>6}{l['trocas_thread']:>6}")
